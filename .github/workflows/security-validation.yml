@@ -1,0 +1,43 @@
+name: Validate lint dependency security
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ['16.20.2', '22']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /.eslintrc
+            /src/index.html
+            /src/realtime-clock.js
+            /test/security-browser.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run configured Airbnb lint against the component
+        run: ./node_modules/.bin/eslint src/realtime-clock.js
+      - name: Exercise lint cache across runs
+        run: |
+          ./node_modules/.bin/eslint --cache --cache-location "$RUNNER_TEMP/eslint-cache" src/realtime-clock.js
+          ./node_modules/.bin/eslint --cache --cache-location "$RUNNER_TEMP/eslint-cache" src/realtime-clock.js
+      - name: Install isolated browser harness
+        if: matrix.node == '22'
+        run: npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.64.1
+      - name: Exercise real clock in Chromium
+        if: matrix.node == '22'
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node test/security-browser.cjs
+      - name: Audit all dependency advisories
+        if: matrix.node == '22'
+        run: npm audit --audit-level=info

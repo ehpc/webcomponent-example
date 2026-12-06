@@ -16,12 +16,21 @@
     "url": "https://github.com/ehpc/webcomponent-example/issues"
   },
   "homepage": "https://github.com/ehpc/webcomponent-example#readme",
+  "engines": {
+    "node": ">=16",
+    "npm": ">=8.3.0"
+  },
   "devDependencies": {
-    "eslint": "^7.2.0",
-    "eslint-config-airbnb": "^18.2.0",
-    "eslint-plugin-import": "^2.21.2",
-    "eslint-plugin-jsx-a11y": "^6.3.0",
-    "eslint-plugin-react": "^7.20.0",
-    "eslint-plugin-react-hooks": "^4.0.0"
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-plugin-import": "^2.25.3",
+    "eslint-plugin-jsx-a11y": "^6.5.1",
+    "eslint-plugin-react": "^7.28.0",
+    "eslint-plugin-react-hooks": "^4.3.0"
+  },
+  "overrides": {
+    "file-entry-cache": {
+      "flat-cache": "^4.0.1"
+    }
   }
 }
