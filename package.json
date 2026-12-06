@@ -17,7 +17,8 @@
   },
   "homepage": "https://github.com/ehpc/webcomponent-example#readme",
   "engines": {
-    "node": ">=16"
+    "node": ">=16",
+    "npm": ">=8.3.0"
   },
   "devDependencies": {
     "eslint": "^8.57.1",
